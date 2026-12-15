@@ -93,4 +93,4 @@ go test -tags integration ./internal/httpapi -run TestMarketplaceIntegration -co
 
 ## Генерация
 
-SQL-код уже включён в репозиторий. После изменения запросов или миграций выполните `sqlc generate` с sqlc 1.29.0. Иллюстрации можно пересоздать командой `node tools/generate-illustrations.mjs`.
+SQL-код уже включён в репозиторий. После изменения запросов: `sqlc generate` с sqlc 1.29.0. Иллюстрации можно пересоздать: `node tools/generate-illustrations.mjs`.
