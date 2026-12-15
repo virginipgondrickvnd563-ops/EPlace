@@ -1,0 +1,28 @@
+{
+  "uid": "eplace-api",
+  "title": "EPlace API",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "panels": [
+    {
+      "id": 1, "type": "timeseries", "title": "HTTP requests / second",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (route) (rate(eplace_http_requests_total[5m]))", "legendFormat": "{{route}}" }]
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "HTTP errors / second",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "sum by (status) (rate(eplace_http_requests_total{status=~\"4..|5..\"}[5m]))", "legendFormat": "{{status}}" }]
+    },
+    {
+      "id": 3, "type": "timeseries", "title": "95th percentile latency (seconds)",
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 },
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(eplace_http_request_duration_seconds_bucket[5m])))", "legendFormat": "{{route}}" }]
+    }
+  ]
+}
